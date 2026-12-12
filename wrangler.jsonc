@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "tool-worker",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "keep_vars": true,
+
+  "vars": {
+    "SITE_TITLE": "照妖镜 AI · 避坑与文案神器",
+    // 每位免费访客每天免费使用次数
+    "FREE_DAILY_LIMIT": "3",
+    // 文本模式主力引擎（可选：deepseek / groq / gemini / workers_ai；带图自动优先走 Gemini 或 Workers AI 视觉模型）
+    "AI_PRIMARY": "gemini",
+    // 弹出的购买提示文案（可留你的微信号或赞赏链接）
+    "PAY_GUIDE": "今日免费额度已用完！如需解锁不限次 VIP 月卡（¥9.9），请联系管理员获取激活卡密。"
+  },
+
+  // 绑定免费的 Cloudflare Workers AI（同时支持文本与看图识图兜底）
+  "ai": {
+    "binding": "AI"
+  }
+}
